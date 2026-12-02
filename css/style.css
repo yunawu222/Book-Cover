@@ -1,0 +1,365 @@
+/* 
+   The Little Prince
+ */
+
+body {
+	background-color: #E9E2D5;
+	margin: 0;
+	padding: 0;
+	height: 100vh;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+}
+
+/* Cover height: 720px */
+.cover {
+	position: relative;
+	width: 480px;
+	height: 720px;
+	background-color: #F7F0E3;
+	overflow: hidden;
+	box-shadow: 0 30px 60px rgba(0, 70, 50, 0.2);
+	transition: box-shadow 0.6s;
+}
+
+.cover:hover {
+	box-shadow: 0 40px 80px rgba(0, 70, 50, 0.4);
+}
+
+/* inner frames */
+.frame {
+	position: absolute;
+	top: 22px;
+	left: 22px;
+	width: 434px;
+	height: 674px;
+	border: 1px solid #E0D2BA;
+}
+
+/* top caption */
+.mark {
+	position: absolute;
+	top: 44px;
+	left: 0;
+	width: 100%;
+	text-align: center;
+	font-family: sans-serif;
+	font-size: 9px;
+	letter-spacing: 0.6em;
+	color: #B39B74;
+}
+
+/* SUN太阳 */
+.sun {
+	position: absolute;
+	top: 70px;
+	left: 60px;
+	width: 150px;
+	height: 150px;
+	border-radius: 100%;
+	background-color: #F0B95C;
+	box-shadow: 0 0 30px #F0B95C;
+	animation: sunPulse 6s infinite;
+}
+
+@keyframes sunPulse {
+	0%, 100% { transform: scale(1); }
+	50% { transform: scale(1.05); }
+}
+
+/* Stars */
+.star {
+	position: absolute;
+	width: 9px;
+	height: 9px;
+	background-color: #C9A24B;
+	transform: rotate(45deg);
+	animation: twinkle 3s infinite;
+}
+
+.star.s1 { top: 90px;  right: 110px; }
+.star.s2 { top: 160px; right: 60px;  width: 6px; height: 6px; animation-delay: 0.5s; }
+.star.s3 { top: 250px; left: 90px;   width: 7px; height: 7px; animation-delay: 1s; }
+.star.s4 { top: 320px; right: 80px;  animation-delay: 1.5s; }
+.star.s5 { top: 120px; left: 220px;  width: 5px; height: 5px; animation-delay: 2s; }
+
+@keyframes twinkle {
+	0%, 100% { opacity: 0.2; transform: rotate(45deg) scale(0.5); }
+	50%      { opacity: 1;   transform: rotate(45deg) scale(1); }
+}
+
+/* The orbit */
+.orbit-wrap {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	width: 330px;
+	height: 330px;
+	transform: translate(-50%, -58%); /* 居中并略微偏上 */
+	animation: orbit 14s infinite linear;
+}
+
+.orbit-ring {
+	position: absolute;
+	top: 0; left: 0;
+	width: 100%;
+	height: 100%;
+	border: 1px solid #D9C6A5;
+	border-radius: 100%;
+}
+
+.orbit-dot {
+	position: absolute;
+	top: -6px;
+	left: 50%;
+	width: 12px;
+	height: 12px;
+	margin-left: -6px;
+	border-radius: 100%;
+	background-color: #B07D5A;
+}
+
+@keyframes orbit {
+	0% { transform: translate(-50%, -58%) rotate(0deg); }
+	100% { transform: translate(-50%, -58%) rotate(360deg); }
+}
+
+/* Planet */
+.planet {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	width: 230px;
+	height: 230px;
+	transform: translate(-50%, -55%);
+	border-radius: 100%;
+	background-color: #DE9C72;
+	animation: floaty 6s infinite;
+}
+
+/* Small decoration of the planet: volcano/mountains */
+.volcano {
+	position: absolute;
+	bottom: 52px;
+	left: 44px;
+	width: 0;
+	height: 0;
+	border-left: 16px solid transparent;
+	border-right: 16px solid transparent;
+	border-bottom: 26px solid #C97E55;
+}
+
+.volcano::after {
+	content: "";
+	position: absolute;
+	top: -8px;
+	left: -4px;
+	width: 8px;
+	height: 8px;
+	border-radius: 100%;
+	background-color: #F7F0E3;
+	animation: smoke 3s infinite;
+}
+
+@keyframes smoke {
+	0% { opacity: 0.8; transform: translateY(0) scale(1); }
+	100% { opacity: 0; transform: translateY(-18px) scale(1.8); }
+}
+
+@keyframes floaty {
+	0%, 100% { transform: translate(-50%, -55%); }
+	50% { transform: translate(-50%, -58.5%); }
+}
+
+/* The little prince */
+.prince {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -105%);
+	animation: floaty-prince 6s infinite;
+	animation-delay: 0.4s;
+}
+
+@keyframes floaty-prince {
+	0%, 100% { transform: translate(-50%, -105%); }
+	50% { transform: translate(-50%, -108.5%); }
+}
+
+.prince .head {
+	width: 30px;
+	height: 30px;
+	border-radius: 100%;
+	background-color: #F6D9BC;
+	margin: 0 auto;
+}
+
+.prince .hair {
+	position: absolute;
+	top: -4px;
+	left: 50%;
+	width: 32px;
+	height: 15px;
+	margin-left: -16px;
+	border-radius: 30px 30px 0 0;
+	background-color: #F7D48A; /* Golden */
+}
+
+.prince .scarf {
+	position: absolute;
+	top: 26px;
+	right: -34px;
+	width: 0;
+	height: 0;
+	border-left: 25px solid #D96C5F;
+	border-top: 6px solid transparent;
+	border-bottom: 6px solid transparent;
+	animation: flutter 2s infinite;
+}
+
+@keyframes flutter {
+	0%, 100% { transform: rotate(-6deg); }
+	50% { transform: rotate(8deg); }
+}
+
+.prince .body {
+	width: 0;
+	height: 0;
+	margin: 4px auto 0;
+	border-left: 17px solid transparent;
+	border-right: 17px solid transparent;
+	border-bottom: 34px solid #7E93B5;
+}
+
+/*Rose*/
+.rose {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	transform: translate(62px, -14px);
+	transition: transform 0.5s;
+}
+
+.rose .stem {
+	width: 2px;
+	height: 56px;
+	background-color: #7E8C66;
+	margin: 0 auto;
+}
+
+.rose .leaf {
+	position: absolute;
+	top: 26px;
+	left: 6px;
+	width: 14px;
+	height: 7px;
+	background-color: #93A57B;
+	border-radius: 0 100% 0 100%;
+	transform: rotate(-20deg);
+}
+
+.rose .petal {
+	position: absolute;
+	top: -12px;
+	left: 50%;
+	width: 26px;
+	height: 26px;
+	margin-left: -13px;
+	border-radius: 100%;
+	background-color: #D96C5F;
+	transition: transform 0.5s;
+}
+
+.rose .petal::after {
+	content: "";
+	position: absolute;
+	top: 8px;
+	left: 8px;
+	width: 10px;
+	height: 10px;
+	border-radius: 100%;
+	background-color: #F3C6C0;
+}
+
+/* Hover 触发：玫瑰绽放 */
+.cover:hover .rose .petal {
+	transform: scale(1.6);
+}
+
+.cover:hover .rose {
+	transform: translate(66px, -22px);
+}
+
+/* Surrouding moving stars/ comet */
+.comet {
+	position: absolute;
+	top: 140px;
+	left: -120px;
+	width: 10px;
+	height: 10px;
+	border-radius: 100%;
+	background-color: #B07D5A;
+	opacity: 0;
+}
+
+.comet::after {
+	content: "";
+	position: absolute;
+	top: 4px;
+	right: 10px;
+	width: 90px;
+	height: 2px;
+	background-color: #B07D5A;
+	opacity: 0.5;
+}
+
+/* Hover : stars */
+.cover:hover .comet {
+	animation: shoot 1.8s infinite;
+}
+
+@keyframes shoot {
+	0% { opacity: 0; transform: translate(0, 0) rotate(25deg); }
+	15% { opacity: 1; }
+	100% { opacity: 0; transform: translate(620px, 260px) rotate(25deg); }
+}
+
+/* Typography */
+.type {
+	position: absolute;
+	bottom: 40px;
+	left: 0;
+	width: 100%;
+	text-align: center;
+	color: #4A3B2C;
+	font-family: serif;
+}
+
+.type .kicker {
+	font-size: 11px;
+	letter-spacing: 0.55em;
+	color: #A58A63;
+	margin-bottom: 5px;
+}
+
+.type h1 {
+	font-size: 34px;
+	font-weight: normal;
+	letter-spacing: 0.32em;
+	line-height: 1.35;
+	margin: 0;
+}
+
+.type .rule {
+	width: 46px;
+	height: 1px;
+	background-color: #C9B48F;
+	margin: 20px auto;
+}
+
+.type .author {
+	font-size: 10px;
+	letter-spacing: 0.42em;
+	color: #8A7658;
+}
